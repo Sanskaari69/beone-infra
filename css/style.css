@@ -7,7 +7,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:p
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 body[data-mode=tour] #view{touch-action:pan-y}
 #track{display:none;height:800vh;height:800svh;pointer-events:none}body[data-mode=tour] #track{display:block}body:not([data-mode=tour]){overflow:hidden}
-#scrim{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgb(20 28 30/.34),transparent 17%,transparent 62%,rgb(20 28 30/.62));transition:opacity .7s}body[data-mode=tour] #scrim{opacity:.7}
+#scrim{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgb(20 28 30/.24),transparent 15%,transparent 62%,rgb(20 28 30/.62));transition:opacity .7s}body[data-mode=tour] #scrim{opacity:.7}
 .ui{position:fixed;z-index:3;transition:opacity .7s cubic-bezier(.16,1,.3,1),visibility .7s}
 #name{top:22px;left:28px;margin:0}#name img{display:block;height:58px;width:auto;filter:drop-shadow(0 0 2px rgb(16 22 22/.55)) drop-shadow(0 1px 12px rgb(16 22 22/.6))}
 .round{width:46px;height:46px;border-radius:50%;background:rgb(22 28 26/.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);color:var(--ink);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);transition:background .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1);display:grid;place-items:center;padding:0}.round svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -57,3 +57,5 @@ dialog{border:0;padding:32px 32px 26px;width:min(420px,calc(100vw - 32px));backg
 @media(max-height:480px){#plan{width:120px;bottom:24px}#joy{bottom:24px;left:18px}#day{bottom:8px;width:240px}#intro p,#note br{display:none}#note{bottom:8px;left:28px;right:auto;text-align:left;font-size:11px}#intro{bottom:32px;right:380px}#floors{top:auto;bottom:62px;transform:none;grid-auto-flow:column;border-radius:26px;padding:4px 5px 4px 16px;align-items:center;gap:0}#floors button{width:40px}#floors button:nth-of-type(1){order:6}#floors button:nth-of-type(2){order:5}#floors button:nth-of-type(3){order:4}#floors button:nth-of-type(4){order:3}#floors button:nth-of-type(5){order:2}#floors button:nth-of-type(6){order:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body:not([data-mode=open]) #card{opacity:0;pointer-events:none;visibility:hidden}
+
+body:is([data-mode=orbit],[data-mode=open],[data-mode=back],[data-mode=film],[data-mode=book]) #view{filter:contrast(1.05) saturate(1.08)}
