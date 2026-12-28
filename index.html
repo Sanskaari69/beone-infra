@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suvidha Tower</title>
+<meta name="description" content="Suvidha Tower, Sahakar Nagar, Pune. Turn the building, open a floor and walk through a 3 BHK home in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suvidha Tower">
+<meta property="og:description" content="Suvidha Tower, Sahakar Nagar, Pune. Turn the building, open a floor and walk through a 3 BHK home in 3D.">
+<meta name="theme-color" content="#efe6da">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="load"><img class="logo" alt="Suvidha Tower"><i></i></div>
+<script src="js/art.js"></script><script>document.querySelectorAll('.logo').forEach(i => i.src = SV.ART.light);</script>
+<canvas id="view" aria-label="3D view of Suvidha Tower. Arrow keys turn it and choose a floor, plus and minus zoom, Enter opens the floor."></canvas>
+<div id="photo" aria-hidden="true"></div><div id="curtain" class="cloth" aria-hidden="true"></div><div id="sweep" class="cloth" aria-hidden="true"></div><div id="scrim"></div><div id="track" aria-hidden="true"></div>
+<h1 class="ui" id="name"><img class="logo" alt="Suvidha Tower"></h1>
+<button class="ui round" id="back" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+<button class="ui pill" id="exit">Exit</button>
+<div class="ui" id="zoom"><button class="round" id="in1" aria-label="Zoom in"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button><button class="round" id="out1" aria-label="Zoom out"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button></div>
+<p class="ui" id="line" aria-live="polite"></p>
+<div class="ui" id="cue">Scroll<i></i></div>
+<div class="ui" id="tag"><span></span></div>
+<div class="ui" id="card"><p><b></b><span></span></p><button class="gold" id="in">Go inside</button><button id="walk">Walk around</button></div>
+<div class="ui" id="room"><b></b><span></span></div>
+<div class="ui" id="joy" aria-hidden="true"><i></i></div>
+<svg class="ui" id="plan" viewBox="-.3 -.3 13.6 9.5" aria-hidden="true"></svg>
+<div class="ui" id="day"><span id="clock"></span><input id="time" type="range" min="6.5" max="22" step="0.05" value="16.2" aria-label="Time of day"></div>
+<div id="bar" aria-hidden="true"></div>
+<p class="ui" id="note">Artist's impression. MahaRERA P52100077563<br>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
+<section id="bookp" aria-label="Book yours"><form id="bookf"><h2>Book yours.</h2><p id="which"></p>
+<div class="two"><label><input type="radio" name="kind" value="visit" checked><span>Visit at sunset</span></label><label><input type="radio" name="kind" value="meet"><span>Fix a meeting</span></label></div>
+<p id="why"></p><div id="days" role="radiogroup" aria-label="Choose a day"></div>
+<div id="slots" class="two" hidden><label><input type="radio" name="slot" value="Morning" checked><span>Morning</span></label><label><input type="radio" name="slot" value="Afternoon"><span>Afternoon</span></label><label><input type="radio" name="slot" value="Evening"><span>Evening</span></label></div>
+<label for="fn">Name</label><input id="fn" name="name" autocomplete="name" required>
+<label for="fp">Phone</label><input id="fp" name="tel" type="tel" autocomplete="tel" required>
+<button class="go" id="bookgo">Book this visit</button><small>Opens WhatsApp with your request ready to send.</small>
+<button type="button" class="link" id="price">Ask the price on WhatsApp</button></form>
+<div class="ok"><h2 id="okh"></h2><p id="when"></p><small>Press send in WhatsApp and our team will confirm your slot.</small><button type="button" class="go" id="resend">Open WhatsApp again</button></div>
+<button class="link" id="again">Back to the building</button></section>
+<script>window.SV=window.SV||{};SV.WHATSAPP='919545530307';/* sales number: country code first, digits only */</script>
+<script defer src="js/map.js"></script><script defer src="js/textures.js"></script><script defer src="js/home.js"></script><script defer src="js/flat.js"></script><script defer src="js/light.js"></script><script defer src="js/city.js"></script><script defer src="js/story.js"></script><script defer src="js/main.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import * as Utils from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+requestAnimationFrame(() => setTimeout(() => SV.start(THREE, Utils, RoundedBoxGeometry, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass }), 30));
+</script>
+</body>
+</html>
