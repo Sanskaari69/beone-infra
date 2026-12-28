@@ -15,12 +15,12 @@
 <meta name="theme-color" content="#1d2a26">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="font/tenor-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div id="load"><img class="logo" alt="Suvidha Tower"><i><b></b></i></div>
-<script src="js/art.js?v=3"></script><script>document.querySelectorAll('.logo').forEach(i => i.src = SV.ART.light);</script>
+<script src="js/art.js?v=4"></script><script>document.querySelectorAll('.logo').forEach(i => i.src = SV.ART.light);</script>
 <canvas id="view" aria-label="3D view of Suvidha Tower. Arrow keys turn it and choose a floor, plus and minus zoom, Enter opens the floor."></canvas>
 <div id="photo" aria-hidden="true"></div><div id="curtain" class="cloth" aria-hidden="true"></div><div id="sweep" class="cloth" aria-hidden="true"></div><div id="scrim"></div><div id="track" aria-hidden="true"></div>
 <h1 class="ui" id="name"><img class="logo" alt="Suvidha Tower"></h1>
@@ -55,7 +55,7 @@ SV.data=(()=>{const bar=document.querySelector('#load i b'),total=9526216;let go
 return Promise.all(['js/map.js?v=1','js/home.js?v=1'].map(async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);const rd=r.body.getReader(),parts=[];for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;bar.style.transform=`scaleX(${Math.min(1,got/total)})`}
 const url=URL.createObjectURL(new Blob(parts,{type:'text/javascript'}));await new Promise((ok,no)=>{const e=document.createElement('script');e.src=url;e.onload=ok;e.onerror=no;document.head.append(e)});URL.revokeObjectURL(url)}))})();
 SV.data.catch(()=>{const l=document.querySelector('#load');l.className='still';l.innerHTML='<h2>That didn\u2019t load.</h2><p>Check your connection and try again.</p><a href="">Try again</a>'});</script>
-<script defer src="js/textures.js?v=3"></script><script defer src="js/flat.js?v=3"></script><script defer src="js/light.js?v=3"></script><script defer src="js/city.js?v=3"></script><script defer src="js/story.js?v=3"></script><script defer src="js/main.js?v=3"></script>
+<script defer src="js/textures.js?v=4"></script><script defer src="js/flat.js?v=4"></script><script defer src="js/light.js?v=4"></script><script defer src="js/city.js?v=4"></script><script defer src="js/story.js?v=4"></script><script defer src="js/main.js?v=4"></script>
 <script type="module">
 import * as THREE from 'three';
 import * as Utils from 'three/addons/utils/BufferGeometryUtils.js';
